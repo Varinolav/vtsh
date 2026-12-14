@@ -45,13 +45,15 @@ int run_pipeline(char*** cmds, int n) {
         }
     }
 
+    int status = 0;
     for (int i = 0; i < n; i++) {
-        while (waitpid(pids[i], NULL, 0) == -1) {
+        while (waitpid(pids[i], &status, 0) == -1) {
             if (errno != EINTR) {
                 perror("waitpid");
                 return 1;
             }
         }
     }
-    return 0;
+
+    return WEXITSTATUS(status);
 }

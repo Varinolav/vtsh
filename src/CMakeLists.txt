@@ -4,6 +4,7 @@ add_executable(
     vtsh.c
     parser.c
     executor.c
+    llm.c
 )
 
 set_target_properties(vtsh PROPERTIES
